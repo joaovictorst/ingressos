@@ -14,19 +14,34 @@ sem framework na primeira fase e sem ajuda de inteligência artificial.
 O PHP, o Composer e o PHPUnit rodam dentro do container. Não é preciso instalar nada disso na máquina.
 
 ## Como subir
+
 ```bash
-    docker compose up -d --build
+docker compose up -d --build
 ```
-Abre em http://localhost:8080.
+
+Abra em http://localhost:8080.
+
+## Como testar
+
+Com os containers em execução, rode:
+
+```bash
+docker compose exec app composer test
+```
 
 ## para conferir:
+
 ```bash
-    curl -i localhost:8080/saude
+curl -i localhost:8080/saude
 ```
+
 ## resposta esperada:
 
 ```json
-    {"status":"ok","versao":"dev"}
+{
+  "status": "ok",
+  "versao": "dev"
+}
 ```
 
 ## Rotas
@@ -45,10 +60,8 @@ Qualquer outra rota retorna 404 com mensagem de rota não encontrada.
 
 `public/` — entrypoint da aplicação (index.php)
 
-`src/` — lógica da aplicação (Response.php)
+`src/` — lógica da aplicação
 
 `tests/` — testes com PHPUnit
 
 ## Anotações
-
-Meu teste de conflito
