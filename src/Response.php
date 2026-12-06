@@ -1,25 +1,31 @@
-<?php
+<?php declare(strict_types=1);
 
 class Response
 {
-    private array $rotas = ['/', '/saude'];
-    public function init(string $uri, string $version): array
-    {
-        if(in_array($uri, $this->rotas)) {
-            return [
-                'status' => 200,
-                'body' => [
-                    'status' => 'ok',
-                    'versao' => $version
-                ]
-            ];
+    private const CONTENT_TYPE = 'Content-Type: application/json';
+    private const HTTP_SUCCESS = 200;
+    private const HTTP_NOT_FOUND = 404;
+    private const HTTP_INTERNAL_SERVER_ERROR = 500;
+
+    private int $status;
+    private string $body;
+
+    public function handle(?string $body): self {
+        if ($body === null) {
+            return $this->make(self::HTTP_NOT_FOUND, json_encode(['error' => 'Not found']));
         }
-        return [
-            'status' => 404,
-            'body' => [
-                'status' => 'error',
-                'message' => 'Rota nao encontrada'
-            ]
-        ];
+        return $this->make(self::HTTP_SUCCESS, $body);
+    }
+
+    public function send(): void {
+        header(self::CONTENT_TYPE);
+        http_response_code($this->status);
+        echo $this->body;
+    }
+
+    private function make(int $status, string $body): self {
+        $this->status = $status;
+        $this->body = $body;
+        return $this;
     }
 }
