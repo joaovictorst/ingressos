@@ -19,49 +19,44 @@ O PHP, o Composer e o PHPUnit rodam dentro do container. Não é preciso instala
 docker compose up -d --build
 ```
 
-Abra em http://localhost:8080.
+Acesse em http://localhost:8080.
 
 ## Como testar
 
-Com os containers em execução, rode:
+Com os containers em execução:
 
 ```bash
-docker compose exec app composer test
+docker compose exec app vendor/bin/phpunit
 ```
 
-## para conferir:
+## Como conferir
 
 ```bash
 curl -i localhost:8080/saude
 ```
 
-## resposta esperada:
+Resposta esperada:
 
 ```json
-{
-  "status": "ok",
-  "versao": "dev"
-}
+{"status":"ok","message":"dev"}
+```
+
+Qualquer rota desconhecida retorna 404:
+
+```json
+{"error":"Not found"}
 ```
 
 ## Rotas
 
-GET `/` — retorna status ok e versão da aplicação
-
-GET `/saude` — retorna status ok e versão da aplicação
-
-Qualquer outra rota retorna 404 com mensagem de rota não encontrada.
+- `GET /` — página inicial
+- `GET /saude` — status e versão da aplicação
+- Qualquer outra rota retorna 404
 
 ## Pastas
 
-`docs/` — anotações e diários de aprendizado
-
-`nginx/` — configuração do nginx
-
-`public/` — entrypoint da aplicação (index.php)
-
-`src/` — lógica da aplicação
-
-`tests/` — testes com PHPUnit
-
-## Anotações
+- `docs/` — ADRs e diários de aprendizado
+- `nginx/` — configuração do nginx
+- `public/` — front controller (`index.php`)
+- `src/` — lógica da aplicação
+- `tests/` — testes com PHPUnit
