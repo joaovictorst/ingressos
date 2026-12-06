@@ -1,18 +1,12 @@
-<?php
+<?php declare(strict_types=1);
 
-require_once __DIR__ . '/../src/Response.php';
+require_once __DIR__ . '/../src/Bootstrap.php';
 
+$kernel = createKernel(
+    getenv('APP_VERSAO') ?: 'desconhecida',
+    static function (Throwable $exception): void {
+        error_log((string) $exception);
+    }
+);
 
-try {
-    $resposta = new Response();
-
-    $resposta = $resposta->init($_SERVER['REQUEST_URI'], getenv('APP_VERSAO'));
-    http_response_code($resposta['status']);
-    echo json_encode($resposta['body'], JSON_PRETTY_PRINT);
-} catch (\Throwable $th) {
-    http_response_code(500);
-    echo json_encode([
-        'status' => 'error',
-        'message' => 'erro interno do servidor'
-    ], JSON_PRETTY_PRINT);
-}
+$kernel->handle(Request::capture($_SERVER))->send();
