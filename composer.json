@@ -15,6 +15,7 @@
     "phpunit/phpunit": "^13.4"
   },
   "scripts": {
-    "test": "phpunit"
+    "test": "vendor/bin/phpunit",
+    "stan": "vendor/bin/phpstan analyse"
   }
 }

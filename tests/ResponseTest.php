@@ -1,33 +1,25 @@
 <?php declare(strict_types=1);
 
-require_once __DIR__ . '/../src/Response.php';
+namespace Ingressos\Testes;
 
-class ResponseTest extends \PHPUnit\Framework\TestCase
+use Ingressos\Response;
+use PHPUnit\Framework\TestCase;
+
+class ResponseTest extends TestCase
 {
-    public function testInitNaRaizRetorna200()
+    public function test_handle_com_body_retorna_200(): void
     {
         $response = new Response();
-        $result = $response->init('/', '1.0.0');
+        $result = $response->handle('conteúdo qualquer');
 
-        $this->assertEquals(200, $result['status']);
-        $this->assertEquals(['status' => 'ok', 'versao' => '1.0.0'], $result['body']);
+        $this->assertSame(200, $result->getStatus());
     }
 
-    public function testRotaInexistenteRetorna404()
+    public function test_handle_sem_body_retorna_404(): void
     {
         $response = new Response();
-        $result = $response->init('/rota-teste', '1.0.0');
+        $result = $response->handle(null);
 
-        $this->assertEquals(404, $result['status']);
-        $this->assertEquals(['status' => 'error', 'message' => 'Rota nao encontrada'], $result['body']);
-    }
-
-    public function testRotaSaudeRetorna200()
-    {
-        $response = new Response();
-        $result = $response->init('/saude', '1.0.0');
-
-        $this->assertEquals(200, $result['status']);
-        $this->assertEquals(['status' => 'ok', 'versao' => '1.0.0'], $result['body']);
+        $this->assertSame(404, $result->getStatus());
     }
 }

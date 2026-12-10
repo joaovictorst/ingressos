@@ -1,6 +1,10 @@
 <?php declare(strict_types=1);
 
+namespace Ingressos;
+
 class Kernel {
+    
+    /** @param array<string, string> $routes */
     public function __construct(
         private Response $response,
         private array $routes,

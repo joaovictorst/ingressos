@@ -1,7 +1,10 @@
 <?php declare(strict_types=1);
 
+namespace Ingressos;
+
 class Request
 {
+    /** @param array<string, string> $queryParams */
     private function __construct(
         private string $path,
         private array $queryParams,
@@ -12,16 +15,20 @@ class Request
         return $this->path;
     }
 
+    /** @return array<string, string> */
     public function getQueryParams(): array
     {
         return $this->queryParams;
     }
 
+    /** @param array<string, mixed> $server */
     public static function capture(array $server): self
     {
-        $uri = $server['REQUEST_URI'] ?? '/';
+        $uri = is_string($server['REQUEST_URI'] ?? null) ? $server['REQUEST_URI'] : '/';
         $path = explode('?', $uri, 2)[0];
-        parse_str($server['QUERY_STRING'] ?? '', $params);
+        $qs = is_string($server['QUERY_STRING'] ?? null) ? $server['QUERY_STRING'] : '';
+        parse_str($qs, $params);
+        /** @var array<string, string> $params */
         return new self($path, $params);
     }
 }

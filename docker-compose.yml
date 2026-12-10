@@ -1,12 +1,9 @@
-version: '1.0'
-
 services:
   app:
     build: .
     volumes:
       - ./:/var/www/html
     container_name: appIngressos
-
 
   nginx:
     image: nginx:latest
