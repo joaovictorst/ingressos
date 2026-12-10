@@ -29,6 +29,19 @@ Com os containers em execução:
 docker compose exec app vendor/bin/phpunit
 ```
 
+ou
+
+```bash
+composer test
+```
+para teste rápido
+
+## Como usar PHPStan
+
+```bash
+composer stan
+```
+
 ## Como conferir
 
 ```bash
