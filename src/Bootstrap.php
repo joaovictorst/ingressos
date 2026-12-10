@@ -1,14 +1,17 @@
-<?php declare(strict_types=1);
+<?php
 
-require_once __DIR__ . '/../src/Response.php';
-require_once __DIR__ . '/../src/Request.php';
-require_once __DIR__ . '/../src/Kernel.php';
-require_once __DIR__ . '/../src/routes.php';
+declare(strict_types=1);
 
-function createKernel(string $version, \Closure $onError): Kernel {
-    return new Kernel(
-        new Response(),
-        routes($version),
-        $onError,
-    );
+namespace Ingressos;
+
+class Bootstrap
+{
+    public static function  createKernel(string $version, \Closure $onError): Kernel
+    {
+        return new Kernel(
+            new Response(),
+            Routes::routes($version),
+            $onError,
+        );
+    }
 }

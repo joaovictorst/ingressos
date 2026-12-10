@@ -1,10 +1,13 @@
 <?php declare(strict_types=1);
 
-require_once __DIR__ . '/../src/Bootstrap.php';
+use Ingressos\Bootstrap;
+use Ingressos\Request;
 
-$kernel = createKernel(
+require_once __DIR__ . '/../vendor/autoload.php';
+
+$kernel = Bootstrap::createKernel(
     getenv('APP_VERSAO') ?: 'desconhecida',
-    static function (Throwable $exception): void {
+    static function (\Throwable $exception): void {
         error_log((string) $exception);
     }
 );
