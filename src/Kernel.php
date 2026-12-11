@@ -2,22 +2,22 @@
 
 namespace Ingressos;
 
+use Ingressos\Compartilhado\Infraestrutura\ResultRoute;
+
 class Kernel {
-    
-    /** @param array<string, string> $routes */
+
+    /** @param \Closure $onError */
     public function __construct(
         private Response $response,
-        private array $routes,
         private \Closure $onError,
+        private string $version
     ) {}
 
-    public function handle(Request $request): Response {
-        try {
-            $body = $this->routes[$request->getPath()] ?? null;
-            return $this->response->handle($body);
-        } catch (\Throwable $e) {
-            ($this->onError)($e);
-            return $this->response->handle(null);
-        }
+    public function handle(ResultRoute $resultRoute) {
+        [$class, $method] = $resultRoute->action;
+        $instance = new $class();
+        $matches = $resultRoute->params;
+        $controllerAction = fn() => $instance->$method(...$matches);
+        return json_encode($controllerAction());
     }
 }

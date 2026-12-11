@@ -4,6 +4,11 @@ namespace Ingressos;
 
 class Request
 {
+    public const METHOD_GET = 'GET';
+    public const METHOD_POST = 'POST';
+    public const METHOD_PUT = 'PUT';
+    public const METHOD_DELETE = 'DELETE';
+
     /** @param array<string, string> $queryParams */
     private function __construct(
         private string $path,
