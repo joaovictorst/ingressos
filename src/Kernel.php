@@ -2,22 +2,31 @@
 
 namespace Ingressos;
 
-class Kernel {
-    
-    /** @param array<string, string> $routes */
-    public function __construct(
-        private Response $response,
-        private array $routes,
-        private \Closure $onError,
-    ) {}
+use Ingressos\Compartilhado\Infraestrutura\Container;
+use Ingressos\Compartilhado\Infraestrutura\ResultRoute;
 
-    public function handle(Request $request): Response {
+class Kernel
+{
+    public function __construct(private Container $container) {}
+
+    public function handle(ResultRoute $resultRoute): ?string
+    {
+        if ($resultRoute->status !== 200 || $resultRoute->action === null) {
+            return null;
+        }
+
+        [$class, $method] = $resultRoute->action;
+        $instance = $this->container->make($class);
+
+        $params = array_map(
+            fn(string $v) => ctype_digit($v) ? (int) $v : $v,
+            array_values($resultRoute->params)
+        );
+
         try {
-            $body = $this->routes[$request->getPath()] ?? null;
-            return $this->response->handle($body);
-        } catch (\Throwable $e) {
-            ($this->onError)($e);
-            return $this->response->handle(null);
+            return json_encode($instance->$method(...$params), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '';
+        } catch (\RuntimeException) {
+            return null;
         }
     }
 }
