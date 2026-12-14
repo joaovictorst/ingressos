@@ -45,24 +45,17 @@ class Router
         self::createRoute(Request::METHOD_DELETE, $path, $action);
     }
 
-    public function dispatch(string $url, string $method): ResultRoute
+    public function dispatch(string $path, string $method): ResultRoute
     {
-        $partes = explode('?', $url, 2);
-        $path = $partes[0];
-        $queryString = $partes[1] ?? '';
-        parse_str($queryString, $queryParams);
-
         return $this->verifyRoute(
             self::treatRoute($path),
             strtoupper($method),
             self::$routes,
-            $queryParams
         );
     }
 
-    /** @param array<int, array{METHOD: string, ROUTE: string, ACTION: array<int, string>}> $routes
-     *  @param array<string, string> $queryParams */
-    private function verifyRoute(string $url, string $method, array $routes, array $queryParams): ResultRoute
+    /** @param array<int, array{METHOD: string, ROUTE: string, ACTION: array<int, string>}> $routes */
+    private function verifyRoute(string $url, string $method, array $routes): ResultRoute
     {
         $pathFound = false;
         $allowedMethods = [];

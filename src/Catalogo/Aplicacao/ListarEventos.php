@@ -1,32 +1,19 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Ingressos\Catalogo\Aplicacao;
+
+use Ingressos\Catalogo\Dominio\Evento;
+use Ingressos\Catalogo\Dominio\Eventos;
 
 class ListarEventos
 {
-    public array $eventos = [
-        1 => [
-            'id' => 1,
-            'nome' => 'Evento Exemplo',
-            'data' => '2024-06-15',
-            'local' => 'Local do Evento',
-        ],
-        2 => [
-            'id' => 2,
-            'nome' => 'Outro Evento',
-            'data' => '2024-07-20',
-            'local' => 'Outro Local',
-        ],
-        3 => [
-            'id' => 3,
-            'nome' => 'Terceiro Evento',
-            'data' => '2024-08-10',
-            'local' => 'Terceiro Local',
-        ],
-    ];
-    
-    public function index(): array
+    public function __construct(private Eventos $eventos) {}
+
+    /** @return Evento[] */
+    public function executar(): array
     {
-        return $this->eventos;
+        return $this->eventos->todos();
     }
 }
